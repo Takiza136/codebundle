@@ -1,0 +1,19 @@
+{
+  "name": "codebundle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-dependency codebase context packer and token estimator for LLM prompts.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "llm",
+    "context-packer",
+    "tokens",
+    "prompt-engineering",
+    "developer-tools"
+  ],
+  "author": "Taqiyuddin Dzaky",
+  "license": "MIT"
+}
