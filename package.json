@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "description": "Zero-dependency codebase context packer and token estimator for LLM prompts.",
+  "bin": {
+    "codebundle": "./scripts/codebundle.mjs"
+  },
   "scripts": {
+    "pack": "node scripts/codebundle.mjs . --compact --stats",
     "test": "node --test tests/*.test.mjs"
   },
   "keywords": [
