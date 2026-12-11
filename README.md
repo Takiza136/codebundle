@@ -13,10 +13,27 @@ When asking an LLM to debug or refactor a project, copying files manually wastes
 - **Optional compact mode:** Trims trailing whitespace and collapses excessive blank lines to save tokens without breaking code readability.
 - **Directory tree header:** Gives the LLM an instant mental map of your project structure.
 
+## CLI Usage (Zero Dependencies)
+
+Requires Node.js >= 18:
+
+```bash
+# Inspect token breakdown and heaviest files
+node scripts/codebundle.mjs . --compact --stats
+
+# Export a clean Markdown bundle (excluding tests)
+node scripts/codebundle.mjs src --format markdown --compact --exclude-tests --out context.md
+
+# Check against a 32K token budget in JSON mode (exits with code 1 if exceeded)
+node scripts/codebundle.mjs . --compact --max-tokens 32000 --json
+```
+
+AI agents can also read [`SKILL.md`](./SKILL.md) for the recommended token-budget workflow.
+
 ## Roadmap
 
 - [x] Core zero-dependency packer engine (`lib/packer.mjs`) + unit tests
-- [ ] Zero-dependency Node CLI (`scripts/codebundle.mjs`) + `SKILL.md`
+- [x] Zero-dependency Node CLI (`scripts/codebundle.mjs`) + `SKILL.md` + CLI tests
 - [ ] Client-side Web Playground (drag & drop folder, token budget presets, 1-click copy/export)
 
 ## Run Tests
