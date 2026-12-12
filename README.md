@@ -30,11 +30,26 @@ node scripts/codebundle.mjs . --compact --max-tokens 32000 --json
 
 AI agents can also read [`SKILL.md`](./SKILL.md) for the recommended token-budget workflow.
 
+## Web Playground (100% Client-Side)
+
+Run locally with Vite:
+
+```bash
+npm install
+npm run dev
+```
+
+Features:
+- Drag & drop an entire folder (or pick files / paste snippets) — processed locally in your browser.
+- Interactive file checklist sorted by estimated token cost, with per-file usage bars and auto-skipped file disclosure.
+- Instant **XML** and **Markdown** preview, **Compact** whitespace trimmer, **Exclude tests** toggle, and selectable **8K / 32K / 128K / 200K** token budget meter.
+- 1-click **Copy bundle** and **Download `.xml` / `.md`**.
+
 ## Roadmap
 
 - [x] Core zero-dependency packer engine (`lib/packer.mjs`) + unit tests
 - [x] Zero-dependency Node CLI (`scripts/codebundle.mjs`) + `SKILL.md` + CLI tests
-- [ ] Client-side Web Playground (drag & drop folder, token budget presets, 1-click copy/export)
+- [x] Client-side Web Playground (drag & drop folder, token budget presets, 1-click copy/export)
 
 ## Run Tests
 
