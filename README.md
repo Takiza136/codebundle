@@ -2,6 +2,9 @@
 
 Zero-dependency codebase context packer & token estimator for LLM prompts (ChatGPT, Claude, Gemini).
 
+- **Live Web Playground:** https://codebundle.vercel.app
+- **Privacy:** 100% client-side in your browser — no files are ever uploaded.
+
 ## Why codebundle?
 
 When asking an LLM to debug or refactor a project, copying files manually wastes time—and dumping an entire repository wastes context tokens on lockfiles, build outputs, blank lines, and binaries.
