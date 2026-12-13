@@ -80,3 +80,18 @@ test('packContext generates Markdown bundle and escapes nested code fences', () 
   assert.match(result.output, /````markdown/);
   assert.ok(estimateTokens(result.output) > 10);
 });
+
+test('packContext prepends prompt instructions in XML and Markdown formats', () => {
+  const files = [{ path: 'src/app.ts', content: 'export const ok = true;' }];
+  const xml = packContext(files, {
+    format: 'xml',
+    instruction: 'Review this module for bugs.',
+  });
+  assert.match(xml.output, /<instructions>\nReview this module for bugs\.\n<\/instructions>/);
+
+  const md = packContext(files, {
+    format: 'markdown',
+    instruction: 'Explain the architecture.',
+  });
+  assert.match(md.output, /## Prompt Instructions\n\nExplain the architecture\./);
+});

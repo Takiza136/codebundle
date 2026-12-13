@@ -1,6 +1,15 @@
-import { useState } from 'react';
-import { Check, Copy, Download, FileCode, FolderTree, SlidersHorizontal } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  Check,
+  Copy,
+  Download,
+  FileCode,
+  FolderTree,
+  MessageSquareText,
+  SlidersHorizontal,
+} from 'lucide-react';
 import type { BundleFormat, PackResult } from '../../lib/packer.mjs';
+import { PROMPT_PRESETS, type PromptPresetId } from '../data/promptPresets';
 
 const BUDGET_PRESETS = [
   { label: '8K', value: 8000 },
@@ -16,11 +25,15 @@ interface BundlePreviewProps {
   includeTree: boolean;
   excludeTests: boolean;
   budget: number;
+  promptPreset: PromptPresetId;
+  instruction: string;
   onFormatChange: (fmt: BundleFormat) => void;
   onCompactChange: (next: boolean) => void;
   onIncludeTreeChange: (next: boolean) => void;
   onExcludeTestsChange: (next: boolean) => void;
   onBudgetChange: (next: number) => void;
+  onPromptPresetChange: (presetId: PromptPresetId) => void;
+  onInstructionChange: (next: string) => void;
 }
 
 export default function BundlePreview({
@@ -30,11 +43,15 @@ export default function BundlePreview({
   includeTree,
   excludeTests,
   budget,
+  promptPreset,
+  instruction,
   onFormatChange,
   onCompactChange,
   onIncludeTreeChange,
   onExcludeTestsChange,
   onBudgetChange,
+  onPromptPresetChange,
+  onInstructionChange,
 }: BundlePreviewProps) {
   const [activeTab, setActiveTab] = useState<'bundle' | 'tree'>('bundle');
   const [copied, setCopied] = useState(false);
@@ -52,7 +69,7 @@ export default function BundlePreview({
       ? 'bg-amber-500'
       : 'bg-neutral-950';
 
-  const handleCopy = async () => {
+  const handleCopy = useCallback(async () => {
     if (!hasFiles) return;
     try {
       await navigator.clipboard.writeText(result.output);
@@ -61,7 +78,19 @@ export default function BundlePreview({
     } catch {
       // Clipboard unavailable
     }
-  };
+  }, [hasFiles, result.output]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
+        if (!hasFiles) return;
+        e.preventDefault();
+        void handleCopy();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleCopy, hasFiles]);
 
   const handleDownload = () => {
     if (!hasFiles) return;
@@ -170,6 +199,7 @@ export default function BundlePreview({
               type="button"
               disabled={!hasFiles}
               onClick={handleCopy}
+              title="Copy bundle (Ctrl+Shift+C)"
               className="inline-flex items-center gap-1.5 rounded-full bg-neutral-950 px-4 py-1.5 text-[12.5px] font-medium text-white hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -242,6 +272,43 @@ export default function BundlePreview({
               Exceeds {budget.toLocaleString('en-US')} token budget — uncheck heavy files in the
               sidebar or enable Compact / Exclude tests.
             </p>
+          )}
+        </div>
+
+        {/* Prompt Wrapper & Task Presets */}
+        <div className="mt-3 flex flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+            <span className="inline-flex items-center gap-1 pr-1 font-medium text-neutral-500">
+              <MessageSquareText className="h-3.5 w-3.5 text-neutral-400" />
+              <span>Prompt:</span>
+            </span>
+            {PROMPT_PRESETS.map((preset) => {
+              const active = promptPreset === preset.id;
+              return (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => onPromptPresetChange(preset.id)}
+                  className={`rounded-full border px-2.5 py-0.5 font-medium transition-colors cursor-pointer ${
+                    active
+                      ? 'border-neutral-950 bg-neutral-950 text-white'
+                      : 'border-neutral-200 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-950'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {promptPreset !== 'none' && (
+            <textarea
+              rows={2}
+              value={instruction}
+              onChange={(e) => onInstructionChange(e.target.value)}
+              placeholder="Write instructions to prepend inside <instructions> / ## Prompt Instructions..."
+              className="w-full resize-y rounded-xl border border-neutral-200 bg-white px-3 py-2 text-[12px] leading-relaxed text-neutral-800 placeholder:text-neutral-400 focus:border-neutral-950 focus:outline-none"
+            />
           )}
         </div>
       </div>

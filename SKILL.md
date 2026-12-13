@@ -31,6 +31,10 @@ node scripts/codebundle.mjs <target-dir> --compact --json
   ```bash
   node scripts/codebundle.mjs <target-dir> --format markdown --compact --out bundle.md
   ```
+- **Wrap with a task prompt:**
+  ```bash
+  node scripts/codebundle.mjs <target-dir> --compact --prompt "Review for edge cases and cite exact file paths."
+  ```
 - **Skip tests to save context budget:**
   ```bash
   node scripts/codebundle.mjs <target-dir> --exclude-tests --compact --out bundle.xml

@@ -13,6 +13,7 @@ import Header from './components/Header';
 import FileSidebar, { type WorkspaceFileItem } from './components/FileSidebar';
 import BundlePreview from './components/BundlePreview';
 import PasteFileModal from './components/PasteFileModal';
+import { PROMPT_PRESETS, type PromptPresetId } from './data/promptPresets';
 import { SAMPLE_PROJECT_FILES, SAMPLE_PROJECT_NAME } from './data/sampleProject';
 import { loadFromDataTransfer, loadFromFileList } from './utils/fileLoader';
 
@@ -38,6 +39,8 @@ export default function App() {
   const [includeTree, setIncludeTree] = useState(true);
   const [excludeTests, setExcludeTests] = useState(false);
   const [budget, setBudget] = useState(32000);
+  const [promptPreset, setPromptPreset] = useState<PromptPresetId>('none');
+  const [instruction, setInstruction] = useState('');
   const [pasteOpen, setPasteOpen] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -159,6 +162,27 @@ export default function App() {
     });
   }, [workspaceFiles, compact, excludeTests]);
 
+  const handlePromptPresetChange = useCallback((nextPreset: PromptPresetId) => {
+    setPromptPreset(nextPreset);
+    const preset = PROMPT_PRESETS.find((p) => p.id === nextPreset);
+    if (!preset) return;
+    if (nextPreset === 'none') {
+      setInstruction('');
+    } else if (nextPreset !== 'custom') {
+      setInstruction(preset.template);
+    }
+  }, []);
+
+  const handleInstructionChange = useCallback((nextText: string) => {
+    setInstruction(nextText);
+    const matched = PROMPT_PRESETS.find(
+      (p) => p.id !== 'none' && p.id !== 'custom' && p.template === nextText
+    );
+    if (!matched) {
+      setPromptPreset('custom');
+    }
+  }, []);
+
   const packResult = useMemo(() => {
     const activeInput = workspaceFiles
       .filter((f) => f.selected)
@@ -171,8 +195,9 @@ export default function App() {
       respectDefaultIgnores: true,
       excludeTests,
       projectName,
+      instruction: promptPreset === 'none' ? '' : instruction,
     });
-  }, [workspaceFiles, format, compact, includeTree, excludeTests, projectName]);
+  }, [workspaceFiles, format, compact, includeTree, excludeTests, projectName, promptPreset, instruction]);
 
   const combinedSkipped = useMemo(() => {
     const map = new Map<string, SkippedFile>();
@@ -224,11 +249,15 @@ export default function App() {
           includeTree={includeTree}
           excludeTests={excludeTests}
           budget={budget}
+          promptPreset={promptPreset}
+          instruction={instruction}
           onFormatChange={setFormat}
           onCompactChange={setCompact}
           onIncludeTreeChange={setIncludeTree}
           onExcludeTestsChange={setExcludeTests}
           onBudgetChange={setBudget}
+          onPromptPresetChange={handlePromptPresetChange}
+          onInstructionChange={handleInstructionChange}
         />
       </main>
 

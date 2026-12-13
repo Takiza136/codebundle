@@ -21,8 +21,8 @@ Requires Node.js >= 18:
 # Inspect token breakdown and heaviest files
 node scripts/codebundle.mjs . --compact --stats
 
-# Export a clean Markdown bundle (excluding tests)
-node scripts/codebundle.mjs src --format markdown --compact --exclude-tests --out context.md
+# Export a clean Markdown bundle with task instructions
+node scripts/codebundle.mjs src --format markdown --compact --prompt "Review for edge cases." --out context.md
 
 # Check against a 32K token budget in JSON mode (exits with code 1 if exceeded)
 node scripts/codebundle.mjs . --compact --max-tokens 32000 --json
@@ -42,8 +42,8 @@ npm run dev
 Features:
 - Drag & drop an entire folder (or pick files / paste snippets) — processed locally in your browser.
 - Interactive file checklist sorted by estimated token cost, with per-file usage bars and auto-skipped file disclosure.
-- Instant **XML** and **Markdown** preview, **Compact** whitespace trimmer, **Exclude tests** toggle, and selectable **8K / 32K / 128K / 200K** token budget meter.
-- 1-click **Copy bundle** and **Download `.xml` / `.md`**.
+- Instant **XML** and **Markdown** preview, **Compact** whitespace trimmer, **Exclude tests** toggle, **Prompt Wrapper presets** (*Code Review*, *Debug*, *Architecture*, *Refactor*, *Custom*), and selectable **8K / 32K / 128K / 200K** token budget meter.
+- 1-click **Copy bundle** (`Ctrl+Shift+C`) and **Download `.xml` / `.md`**.
 
 ## Roadmap
 
