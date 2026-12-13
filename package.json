@@ -1,6 +1,6 @@
 {
   "name": "codebundle",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Zero-dependency codebase context packer and token estimator for LLM prompts (CLI + Web Playground).",

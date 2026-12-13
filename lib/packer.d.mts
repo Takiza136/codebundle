@@ -37,6 +37,7 @@ export interface PackOptions {
   respectDefaultIgnores?: boolean;
   excludeTests?: boolean;
   projectName?: string;
+  instruction?: string;
 }
 
 export interface PackResult {

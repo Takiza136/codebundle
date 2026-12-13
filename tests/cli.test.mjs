@@ -96,3 +96,17 @@ test('CLI --max-tokens exits with code 1 when token budget is exceeded', () => {
     fs.rmSync(fixture, { recursive: true, force: true });
   }
 });
+
+test('CLI --prompt injects instructions at the top of the output bundle', () => {
+  const fixture = createFixtureDir();
+  try {
+    const stdout = execFileSync(
+      process.execPath,
+      [CLI_PATH, fixture, '--compact', '--prompt', 'Audit this code for edge cases.'],
+      { encoding: 'utf8' }
+    );
+    assert.match(stdout, /<instructions>\nAudit this code for edge cases\.\n<\/instructions>/);
+  } finally {
+    fs.rmSync(fixture, { recursive: true, force: true });
+  }
+});

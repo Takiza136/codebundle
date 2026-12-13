@@ -30,6 +30,7 @@ Options:
   --compact           Trim trailing whitespace & collapse excessive blank lines
   --exclude-tests     Skip test directories and *.test.* / *.spec.* files
   --no-tree           Omit the ASCII directory tree header
+  --prompt <text>     Wrap bundle with top-level prompt instructions
   --max-file-kb <kb>  Skip individual files larger than <kb> KB (default: ${DEFAULT_MAX_FILE_KB})
   --max-tokens <n>    Exit with code 1 if total estimated tokens exceed <n>
   --out <file>        Write output bundle to a file instead of stdout
@@ -53,6 +54,7 @@ function parseArgs(argv) {
     includeTree: true,
     maxFileKb: DEFAULT_MAX_FILE_KB,
     maxTokens: null,
+    prompt: '',
     out: null,
     json: false,
     statsOnly: false,
@@ -99,6 +101,13 @@ function parseArgs(argv) {
         process.exit(2);
       }
       args.maxTokens = Math.floor(next);
+    } else if (token === '--prompt') {
+      const next = argv[++i];
+      if (next === undefined) {
+        console.error('Error: --prompt requires instruction text.');
+        process.exit(2);
+      }
+      args.prompt = next;
     } else if (token === '--out') {
       const next = argv[++i];
       if (!next) {
@@ -283,6 +292,7 @@ function main() {
     respectDefaultIgnores: true,
     excludeTests: args.excludeTests,
     projectName,
+    instruction: args.prompt,
   });
 
   if (skippedOversized.length > 0) {
